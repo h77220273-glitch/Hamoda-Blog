@@ -1,0 +1,42 @@
+
+{% extends 'layout.html' %}
+
+{% block body %}
+<style>
+    label{
+        color:cadetblue;
+    }
+    input{
+        border:1px solid cadetblue;
+        border-radius: 10px;
+    }
+</style>
+<div class="center">
+
+    <div style="border:1px 1px black ;text-align: center;">
+        <h2 style="color:cadetblue; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Sign In</h2>
+        <br>
+        {% with messages=get_flashed_messages(category_filter=['Acc']) %}
+        {% if messages %}
+        {% for mes in messages %}
+        <div style="background-color:rgba(165, 71, 165,0.8);font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;color:white;">
+            {{mes}}
+        </div>
+        <br>
+        {% endfor%}
+        {% endif %}
+        {% endwith %}
+        <form method="POST" action="/account/signin">
+        <label for="email">Email</label>
+        <input type="text" name="email">
+        <br><br>
+        <label for="password">Password</label>
+        <input type="password" name="password">
+        <br><br>
+        <input type="submit" value="Sign In">
+    </form> 
+    </div>
+    
+</div>
+
+{% endblock %}

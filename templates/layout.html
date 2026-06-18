@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        a{
+            text-decoration: none;
+            color:black;
+        }
+        .n{
+            background-image: url('https://plus.unsplash.com/premium_photo-1683211783920-8c66ab120c09?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGJsb2d8ZW58MHx8MHx8fDA%3D');
+            width:100%;
+            height:350px;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .k{
+            background-color: rgba(0,0,0,0.5);
+            height:100%;
+            width:100%;
+
+        }
+        .center{    
+            display:grid;
+            place-items: center;
+            height:100%;
+        }
+        .center h1{
+            padding:10%;
+            color:cadetblue;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-shadow:1px 1px 2px white;
+            
+        }
+        #rest{
+            text-align:center;
+            
+        }
+        #h{
+            color:cadetblue;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            border:3px solid;
+        }
+        a{
+            color:cadetblue;
+            
+        }
+        a:hover{
+            color:black;
+        }
+        .footer{
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+        }
+        #h:hover{
+            color:black;
+        .M{
+            margin:auto;
+            display:block;
+        }
+        label{
+            color:cadetblue;
+        }
+        
+        }
+    </style>
+</head>
+<body>
+    <table width="100%" >
+        
+        <tr>
+            <td><h2><b><a href='/'>Hamoda Blog</a></h2></b></td>
+            <td><h3><a href="/">Home</a></h3></td>
+            <td><h3><a href="/blogs">Recent Blogs</a></h3></td>
+            {% if current_user.is_authenticated %}
+            <td><h3><a href="/myaccount">Account</a></h3></td>
+            <td><h3><a href="/logout">Logout</a></h3></td>
+            {% else %}
+            <td><h3><a href="/account/signin">Login</a></h3></td>
+            <td><h3><a href="/account/create">Sign Up</a></h3></td>
+            {% endif %}
+        </tr> 
+    </table>
+    {% block body %}
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<style>
+    label{
+        color:cadetblue;
+    }
+    input{
+        border:1px solid cadetblue;
+        border-radius: 10px;
+    }
+</style>
+<div class="center">
+
+    <div style="border:1px 1px black ;text-align: center;">
+        <h2 style="color:cadetblue; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Sign Up</h2>
+        <br>
+        <form method="POST" action="/account/create">
+        <label for="name">Name</label>
+        <input type="text" name="name">
+        <br><br>
+        <label for="email">Email</label>
+        <input type="email" name="email">
+        <br><br>
+        <label for="password">Password</label>
+        <input type="password" name="password">
+        <br><br>
+        <input type="submit" value="Sign Up">
+    </form> 
+    </div>
+    
+</div>
+
+{% endblock %}

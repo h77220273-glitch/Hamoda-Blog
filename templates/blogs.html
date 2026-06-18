@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+    .center h2{
+        color:cadetblue;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        text-shadow: 1.3px 1px white;
+    }
+    .posts{
+        border:1px solid black;
+        border-radius: 10% 0 10% 0;
+        margin:30px;
+    }
+</style>
+<hr>
+<div class="center">
+    <h2>Recents Blogs</h2>
+</div>
+{% for blog in blogs %}
+<div class="posts">
+<p style="margin:10px"><b>Author:{{blog.user.name}}</b></p>
+<h3 style="text-align:center;">{{blog.title}}</h3>
+<p style="margin:10px">{{blog.content}}</p>
+</div>
+{% endfor %}
+
+{% endblock %}
